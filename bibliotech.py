@@ -1,4 +1,4 @@
-"""BiblioTech : mini gestion de bibliothèque (support de la démo GitHub Projects)."""
+"""BiblioTech : mini gestion de bibliotheque (demo GitHub Projects)."""
 
 class Bibliotheque:
     def __init__(self):
@@ -8,9 +8,11 @@ class Bibliotheque:
         self.livres[isbn] = {"titre": titre, "auteur": auteur, "disponible": True}
 
     def rechercher(self, mot):
-        """Issue « Recherche de livres » : à implémenter en direct."""
-        raise NotImplementedError
+        mot = mot.lower()
+        return [l for l in self.livres.values()
+                if mot in l["titre"].lower() or mot in l["auteur"].lower()]
 
     def emprunter(self, isbn):
-        """Issue « Gestion des emprunts » : à implémenter en direct."""
-        raise NotImplementedError
+        if not self.livres[isbn]["disponible"]:
+            raise ValueError("deja emprunte")
+        self.livres[isbn]["disponible"] = False
